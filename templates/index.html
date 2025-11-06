@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Monitor Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌐 Network Monitor Dashboard</h1>
+            <div class="status-indicator">
+                <span class="status-dot" id="connectionStatus"></span>
+                <span id="statusText">Connecting...</span>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <div class="stat-label">Connected Devices</div>
+                    <div class="stat-value" id="deviceCount">0</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⬇️</div>
+                <div class="stat-content">
+                    <div class="stat-label">Download Speed</div>
+                    <div class="stat-value" id="downloadSpeed">0 KB/s</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⬆️</div>
+                <div class="stat-content">
+                    <div class="stat-label">Upload Speed</div>
+                    <div class="stat-value" id="uploadSpeed">0 KB/s</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🕐</div>
+                <div class="stat-content">
+                    <div class="stat-label">Last Update</div>
+                    <div class="stat-value" id="lastUpdate">Never</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h2>📈 Bandwidth Usage (Real-time)</h2>
+            <canvas id="bandwidthChart"></canvas>
+        </div>
+
+        <div class="devices-container">
+            <h2>💻 Connected Devices</h2>
+            <div class="devices-list" id="devicesList">
+                <div class="loading">Scanning network...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
